@@ -1,108 +1,83 @@
-# 沈屹 · 光遇三恋（自介网站）
+# 沈屹 · 光遇三恋自介网站
 
-纯静态网站，无框架、无构建依赖，上传即可打开。包含：首页（三扇门 + 三恋速选 + 30 秒速配 + 须知与边界）与三个风格子页（虚恋 / 病恋 / 虐恋）。
+一个纯静态、移动端优先的「光遇三恋」自介与选单站点：首页用三扇门分别进入 **虚恋 / 病恋 / 虐恋** 三个风格页，并附带三恋速选、30 秒速配测试、须知与边界说明。
 
-## 一、上传到 GitHub（新账号）并开启访问
+## 一、页面结构
 
-### 方法 A：网页上传（最简单）
-1. 登录目标 GitHub 账号，点右上角 **+ → New repository**；
-2. 仓库名建议 `sky-three-loves`，选择 **Public（公开）**，不要勾选 Add a README，点 **Create repository**；
-3. 在空仓库页面点 **uploading an existing file**；
-4. 把本文件夹里的**全部文件和文件夹**（`index.html`、`assets`、`tools`、`README.md`、`.nojekyll`、`.gitignore`）拖进去，等上传完成点 **Commit changes**；
-5. 进入仓库 **Settings → Pages**：
-   - Source 选 **Deploy from a branch**；
-   - Branch 选 **main**（或 master，看你仓库默认分支），目录选 **/(root)**，点 **Save**；
-6. 等 1–2 分钟，访问 `https://<你的GitHub用户名>.github.io/sky-three-loves/` 即可打开。
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 首页：三扇门入口、认识沈屹、三恋速选、三秒速配、联系引导与安全边界（配色：素白留白，白底淡雅） |
+| `xulian.html` | 虚恋：钓系 / 日常 / 引导（月白丁香主题：淡紫底 + 深紫字，插画保留深色夜空） |
+| `binglian.html` | 病恋：掌控 / 剖析 / 偏执张力（暗红月食主题） |
+| `nuelian.html` | 虐恋：剖析 / 白话 / 微文 / 引导（雾蓝旧窗主题，浅色） |
+| `assets/css/style.css` | 全站样式与动效、响应式；浅色为主（首页素白、虚恋淡紫、虐恋雾蓝），病恋保留暗红深色。文件末尾「09 浅色页面修整」集中放浅色页的局部覆盖 |
+| `assets/js/config.js` | **唯一需要改的配置**：微信号、联系方式口径 |
+| `assets/js/main.js` | 复制、速配测试、滚动入场、吸底入口等交互 |
+| `assets/img/xulian.jpg` `binlian.jpg` `nuelian.jpg` | 三张主题插画（虚恋 / 病恋 / 虐恋），首页三扇门与三个子页共用 |
+| `assets/img/og-cover.jpg` | 1200×630 微信分享封面 |
+| `tools/build-pages.mjs` | 可选：批量生成三个子页的脚本 |
+| `tools/og-cover.html` | 可选：分享封面的源文件 |
 
-> 注意：仓库和 Pages 都必须公开（免费账号的 Pages 不支持私有仓库）；根目录的 `.nojekyll` 是用来跳过 Jekyll 处理的，请一并上传。
+## 二、上线前只需要改这里
 
-### 方法 B：命令行推送
-```bash
-cd sky-three-loves-github
-git init -b main
-git add -A
-git commit -m "init: 沈屹光遇三恋自介网站"
-git remote add origin https://github.com/<你的GitHub用户名>/sky-three-loves.git
-git push -u origin main
-```
-推送后按上面第 5–6 步开启 Pages。
+打开 `assets/js/config.js`：
 
-### 绑定你自己的域名（可选）
-仓库 **Settings → Pages → Custom domain** 填域名，并在域名 DNS 添加一条 CNAME 指向 `<你的GitHub用户名>.github.io`。
-
-## 二、上传后建议改一处（分享卡片用）
-
-`index.html`、三个子页、`tools/build-pages.mjs` 里的 `og:image` 和 `og:url` 现在写的是占位地址：
-
-```
-https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/
-```
-
-请批量替换为你的实际地址，例如 `https://xiaoming.github.io/sky-three-loves/`。
-**不改也不影响网站打开**，只影响在微信/社交平台分享时抓取的标题图和链接。
-
-## 三、目录结构
-
-```
-├─ index.html           首页（三扇门 / 速选 / 速配 / 须知 / 生成基本情况）
-├─ xulian.html          虚恋子页
-├─ binglian.html        病恋子页
-├─ nuelian.html         虐恋子页
-├─ assets/
-│  ├─ css/style.css     全站样式（含四套主题）
-│  ├─ js/config.js      站点配置（称呼、微信号）
-│  ├─ js/main.js        交互脚本（速配、复制、吸底按钮等）
-│  └─ img/              三张主题图、分享封面、favicon
-├─ tools/
-│  ├─ build-pages.mjs   数据驱动生成三个子页
-│  └─ og-cover.html     分享封面源文件
-├─ .nojekyll            GitHub Pages 必需
-└─ .gitignore
-```
-
-## 四、修改内容
-
-### 1. 改联系口径 / 微信号
-编辑 `assets/js/config.js`：
 ```js
 window.SITE_CONFIG = {
   owner: '沈屹',
-  wechatId: '',          // 填上微信号后页脚自动出现“微信号 + 复制”一行；留空不显示
-  groupText: '联系派派即可' // 全站联系方式的统一说法
+  wechatId: '',                 // 填上微信号后，页脚会自动出现「微信号 + 复制」一行
+  groupText: '联系派派即可'      // 全站联系方式的统一说法
 };
 ```
-保存刷新即可，不需要重新生成页面。
 
-### 2. 改三个子页的大段内容
-三个子页由 `tools/build-pages.mjs` 生成，**直接改生成的 HTML 也可以**（重新运行生成脚本会覆盖手工修改）。
-如需批量改模板：
-1. 编辑 `tools/build-pages.mjs` 里对应 `STYLES` 数据；
-2. 在该目录执行 `node tools/build-pages.mjs`，会重新输出 `xulian.html` / `binglian.html` / `nuelian.html`。
+- **填了 `wechatId`**：页脚会多出一行「微信号 + 复制按钮」，方便群友联系你。
+- **没填 `wechatId`**：全站只显示「联系派派即可」，不会出现空的微信号。
+- 站内不再展示价格、档期、下单与退款信息，联系引导统一使用 `groupText`。
+- 修改后直接刷新页面即可，不需要构建。
 
-### 3. 改首页
-直接编辑 `index.html` 中的文字即可。
+## 三、如何预览与修改
 
-## 五、更新已上线的网站
-
-- 网页上传方式：在仓库点 **Add file → Upload files**，重新上传改过的文件并提交；
-- 命令行方式：改完执行
+- 直接双击 `index.html` 就能看；但复制微信号功能在 `file://` 下可能受浏览器限制，建议用本地服务器预览：
   ```bash
-  git add -A
-  git commit -m "更新说明"
-  git push
+  cd D:/project2
+  python -m http.server 4173
+  # 打开 http://127.0.0.1:4173
   ```
-- GitHub Pages 通常 1 分钟左右自动重新部署；如果微信里看到旧内容，可在链接后加 `?v=2` 强制刷新缓存。
+- 三个子页的 HTML 是生成好的静态文件，直接改对应 `.html` 即可；如果你更想批量改，改 `tools/build-pages.mjs` 里的内容数据后执行：
+  ```bash
+  node tools/build-pages.mjs
+  ```
+  注意：重新执行会覆盖三个子页的手工修改。
 
-## 六、内容说明
+## 四、已做的产品与体验设计
 
-- 全站不显示任何年龄门槛标识，保留「理性交流」「拒绝违法与自伤引导」「演绎≠现实」等边界提示；
-- 不包含下单、价格、档期、退款等交易模块，联系引导统一为 `groupText`；
-- 无外部字体、无第三方脚本依赖，弱网也能较快打开。
+1. **三扇门入口**：首页三张全高风格门卡，颜色、文案、关键词、插画各自独立，点击进入对应风格页；子页顶部始终有「首页 / 虚恋 / 病恋 / 虐恋」吸顶切换条。
+2. **帮助挑选**：首页增加「三恋速选」（按“你今晚想要什么”来选）和「三秒选恋」三道直觉题；结果页会给出最匹配的风格、说明和直达按钮。
+3. **轻量联系引导**：不设下单、口令、价格与退款模块，统一用「联系派派即可」引导联系；首页须知区保留「按下它 生成基本情况」按钮（复制称呼/风格/喜点/雷点/时间模板，粘贴发给派派即可，复制失败时降级为长按复制面板）；手机端滑出首屏后出现吸底「先看须知」入口。
+4. **信息可信**：板评、话术、头牌卡不搬运、不虚构；原始金山文档外链已从页面撤下；页脚有须知与安全声明。
+5. **移动端优先**：适配 320–1440px，无横向溢出；无外部字体、无框架依赖，弱网也能快速打开。
 
-## 七、上线检查
+## 五、内容口径说明（请确认）
 
-- [ ] 首页三扇门分别能进入虚恋 / 病恋 / 虐恋子页
-- [ ] 速配测试完成后「推开这扇门」能进对应子页
-- [ ] 首页「按下它 生成基本情况」可复制模板（复制失败会弹出长按复制面板）
-- [ ] 手机宽度 320–430px 下无横向滚动条
-- [ ] 已按需替换 `og:image` / `og:url` 占位地址
+- 文案均来自你提供的三份文档，只做了排版、润色与去重复。
+- 原文中病恋的「精神控制 / PUA / 血腥」等标签，在页面中柔化为「掌控 / 剖析 / 偏执张力 / 暗黑美学」；虚恋保留「一点点控制欲」，并保留原文「不搞颜色」；虐恋保留「虐你与虐我为一体」。
+- 原文虐恋的安全语句「沈屹，我不喜欢这样」被设为**全站通用安全词**，并在首页与三个子页的须知中展示。
+- 页面不展示任何年龄限制标识（原年龄门槛水印、徽标与页脚字样均已去掉）；保留「理性交流」「拒绝违法、自伤引导」「演绎≠现实」等边界说明，用于降低平台与群内传播风险。
+- 如需改回更贴近原文的措辞，直接改对应 HTML 或 `tools/build-pages.mjs` 即可；建议保留安全词与边界声明。
+
+## 六、部署与微信分享
+
+1. 本站是纯静态站点，已发布到 GitHub Pages：<https://1959645953.github.io/sky/>（仓库 `1959645953/sky`，`master` 分支根目录，含 `.nojekyll`）。另保留一份 WorkBuddy 托管：<https://sky.app.workbuddy.host/?sharecode=WMNEXCEOHQ>。
+2. 四个页面与 `tools/build-pages.mjs` 的 `<meta property="og:image">`、`og:url` 已写成 GitHub Pages 的绝对地址。如果以后换域名或改名仓库，记得同步修改这一处。
+3. 微信内分享会读取 `<title>` 与 `description`；更新后如果群里有旧缓存，可在链接后加 `?v=2` 再发。
+4. 不要公开 `.tmp-*`、研究资料或任何私人联系方式；本项目已清理临时文件。
+5. 页面包含基础访问统计脚本（`workbuddy-analytics`），只记录匿名访问，用于了解打开情况；如不需要可删掉四个 HTML `<head>` 里的那一行。
+
+## 七、上线检查清单
+
+- [ ] `assets/js/config.js` 是否填写 `wechatId`、`groupText`
+- [ ] 三部手机（微信内置浏览器）分别点开三扇门，确认跳转正确
+- [ ] 完成一次速配测试，点结果按钮能进入正确风格页、「看看怎么联系」能跳到须知区
+- [ ] 页面上不再出现「下单 / 口令 / 价格 / 退款 / 接单 / 原始文档外链」等交易化内容
+- [ ] 资料卡不出现「相处习惯 / 结束后互不打扰」等旧字段
+- [ ] 把线上域名填进四个页面的 `og:image` 后重新发布

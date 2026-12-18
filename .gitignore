@@ -1,3 +1,13 @@
+# 依赖与构建产物
+node_modules/
+*.log
+
+# 工具/工作区内部状态（记忆日志、应用关联信息）
+.workbuddy/
+
+# 应用画布缓存文件
+*.miora
+
 # 系统与编辑器杂项
 .DS_Store
 Thumbs.db
@@ -5,6 +15,6 @@ desktop.ini
 .vscode/
 .idea/
 
-# 依赖与日志
-node_modules/
-*.log
+# 平台/申诉临时文件（保留本地，不随 GitHub 公开仓库上传）
+.wbapp_*.genie
+612aee645cee28d358a60030d55ae4ba.txt

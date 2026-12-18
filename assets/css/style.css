@@ -3946,3 +3946,32 @@ body.theme-xu .sheet-panel .btn-ghost {
   border-color: rgba(28, 28, 28, 0.16);
   background: rgba(28, 28, 28, 0.03);
 }
+
+/* 07 移动端性能：关掉毛玻璃与常驻动画，滚动/切页更顺
+   ========================================================================== */
+@media (max-width: 900px), (pointer: coarse) {
+  .site-head.is-scrolled,
+  .switch-bar,
+  .sticky-cta,
+  .hero-eyebrow,
+  .art-frame figcaption,
+  .sheet-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-head.is-scrolled,
+  .switch-bar,
+  .sticky-cta {
+    background: var(--bg);
+  }
+
+  .orb,
+  .marquee-track {
+    animation: none;
+  }
+
+  .door-art {
+    will-change: auto;
+  }
+}

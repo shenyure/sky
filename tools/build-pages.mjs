@@ -18,9 +18,9 @@ const arrowSm =
   '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const ART = {
-  xu: { src: 'assets/img/xulian.jpg', w: 1077, h: 1041, alt: '淡紫薄雾中的湖面与天鹅' },
-  bing: { src: 'assets/img/binlian.jpg', w: 818, h: 1235, alt: '暗红光线下交叠的双手与十字阴影' },
-  nue: { src: 'assets/img/nuelian.jpg', w: 960, h: 1209, alt: '蓝色调的树影与枝叶' }
+  xu: { src: 'assets/img/xulian.webp', w: 900, h: 870, alt: '淡紫薄雾中的湖面与天鹅' },
+  bing: { src: 'assets/img/binlian.webp', w: 596, h: 900, alt: '暗红光线下交叠的双手与十字阴影' },
+  nue: { src: 'assets/img/nuelian.webp', w: 635, h: 800, alt: '蓝色调的树影与枝叶' }
 };
 
 const STYLES = {
@@ -508,6 +508,9 @@ function footer() {
 }
 
 function buildPage(page) {
+  const prefetch = ['index.html', ...PAGES.filter((p) => p.page !== page.page).map((p) => p.page)]
+    .map((h) => `  <link rel="prefetch" href="${h}">`)
+    .join('\n');
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -522,9 +525,13 @@ function buildPage(page) {
   <meta property="og:type" content="article">
   <meta property="og:title" content="${page.ogTitle}">
   <meta property="og:description" content="${page.ogDescription}">
-  <meta property="og:image" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/assets/img/og-cover.jpg">
-  <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/">
+  <meta property="og:image" content="https://shenyure.github.io/sky/assets/img/og-cover.jpg">
+  <meta property="og:url" content="https://shenyure.github.io/sky/${page.page}">
   <meta name="twitter:card" content="summary_large_image">
+${prefetch}
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"href_matches":"/sky/*"},{"not":{"href_matches":"/sky/"}},{"not":{"href_matches":"/sky/index.html"}}]},"eagerness":"moderate"}]}
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
